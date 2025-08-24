@@ -406,11 +406,15 @@ const Dashboard = () => {
 
   const handleRewardRedeem = async (rewardId) => {
     try {
-      await axios.post(`${API}/rewards/${rewardId}/redeem`);
-      toast.success("Reward redeemed! 🎉");
-      fetchProfile(); // Update user credits
+      const response = await axios.post(`${API}/rewards/${rewardId}/redeem`);
+      toast.success("Reward redeemed successfully! 🎉");
+      
+      // Refresh user profile to update credits
+      await fetchProfile();
     } catch (error) {
-      toast.error(error.response?.data?.detail || "Failed to redeem reward");
+      console.error('Reward redemption error:', error);
+      const errorMessage = error.response?.data?.detail || "Failed to redeem reward";
+      toast.error(errorMessage);
     }
   };
 
