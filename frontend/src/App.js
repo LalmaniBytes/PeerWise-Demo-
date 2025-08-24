@@ -389,11 +389,18 @@ const Dashboard = () => {
       await axios.post(`${API}/responses/${responseId}/vote`, {
         vote_type: voteType
       });
-      toast.success(voteType === 'up' ? "Thumbs up! 👍" : "Thanks for the feedback");
-      fetchResponses(selectedThread.id);
-      fetchProfile(); // Update user credits
+      toast.success(voteType === 'up' ? "Thanks for the thumbs up! 👍" : "Thanks for the feedback! 👎");
+      
+      // Refresh responses to get updated vote counts
+      if (selectedThread) {
+        await fetchResponses(selectedThread.id);
+      }
+      
+      // Refresh user profile to get updated credits
+      await fetchProfile();
     } catch (error) {
-      toast.error("Failed to vote");
+      console.error('Vote error:', error);
+      toast.error(error.response?.data?.detail || "Failed to vote");
     }
   };
 
