@@ -582,10 +582,18 @@ const Dashboard = () => {
       <div className="max-w-7xl mx-auto px-4 py-8">
         <Tabs defaultValue="problems" className="space-y-8">
           <TabsList className="bg-black/50 border border-cyan-500/20">
-            <TabsTrigger value="problems" className="data-[state=active]:bg-cyan-500/20 data-[state=active]:text-cyan-400">
+            <TabsTrigger 
+              value="problems" 
+              className="data-[state=active]:bg-cyan-500/20 data-[state=active]:text-cyan-400"
+              data-testid="problems-tab"
+            >
               Problems
             </TabsTrigger>
-            <TabsTrigger value="rewards" className="data-[state=active]:bg-cyan-500/20 data-[state=active]:text-cyan-400">
+            <TabsTrigger 
+              value="rewards" 
+              className="data-[state=active]:bg-cyan-500/20 data-[state=active]:text-cyan-400"
+              data-testid="rewards-tab"
+            >
               Rewards
             </TabsTrigger>
           </TabsList>
