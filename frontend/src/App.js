@@ -233,7 +233,7 @@ const Navigation = () => {
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-2 bg-black/50 px-3 py-1 rounded-full border border-cyan-500/30">
               <Trophy className="w-4 h-4 text-cyan-400" />
-              <span className="text-cyan-400 font-semibold">{user?.credits || 0}</span>
+              <span className="text-cyan-400 font-semibold" data-testid="user-credits">{user?.credits || 0}</span>
             </div>
             
             <div className="flex items-center space-x-2 text-white">
