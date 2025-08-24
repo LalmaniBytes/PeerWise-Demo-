@@ -526,20 +526,30 @@ const Dashboard = () => {
                   
                   <div className="flex items-center space-x-4">
                     <Button
-                      onClick={() => handleVote(response.id, 'up')}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        handleVote(response.id, 'up');
+                      }}
                       size="sm"
                       variant="outline"
-                      className="border-green-500/30 text-green-400 hover:bg-green-500/10"
+                      className="border-green-500/30 text-green-400 hover:bg-green-500/10 hover:border-green-400 transition-all duration-200"
+                      data-testid={`thumbs-up-${response.id}`}
                     >
                       <ThumbsUp className="w-4 h-4 mr-1" />
                       {response.thumbs_up}
                     </Button>
                     
                     <Button
-                      onClick={() => handleVote(response.id, 'down')}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        handleVote(response.id, 'down');
+                      }}
                       size="sm"
                       variant="outline"
-                      className="border-red-500/30 text-red-400 hover:bg-red-500/10"
+                      className="border-red-500/30 text-red-400 hover:bg-red-500/10 hover:border-red-400 transition-all duration-200"
+                      data-testid={`thumbs-down-${response.id}`}
                     >
                       <ThumbsDown className="w-4 h-4 mr-1" />
                       {response.thumbs_down}
