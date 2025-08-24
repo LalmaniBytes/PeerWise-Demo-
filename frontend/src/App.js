@@ -652,9 +652,14 @@ const Dashboard = () => {
                   <CardContent>
                     <p className="text-gray-300 mb-4">{reward.description}</p>
                     <Button
-                      onClick={() => handleRewardRedeem(reward.id)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        handleRewardRedeem(reward.id);
+                      }}
                       disabled={user?.credits < reward.cost}
-                      className="w-full bg-gradient-to-r from-cyan-500 to-green-500 hover:from-cyan-400 hover:to-green-400 text-black font-semibold disabled:opacity-50"
+                      className="w-full bg-gradient-to-r from-cyan-500 to-green-500 hover:from-cyan-400 hover:to-green-400 text-black font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+                      data-testid={`redeem-${reward.id}`}
                     >
                       {user?.credits < reward.cost ? 'Not enough credits' : 'Redeem'}
                     </Button>
